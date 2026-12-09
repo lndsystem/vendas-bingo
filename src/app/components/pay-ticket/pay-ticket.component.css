@@ -4,6 +4,12 @@
     gap: 5px;
 }
 
+.dezenas-grid-sena {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(32px, 1fr));
+  gap: 6px;
+}
+
 .dezena-circle {
     width: 30px;
     height: 30px;

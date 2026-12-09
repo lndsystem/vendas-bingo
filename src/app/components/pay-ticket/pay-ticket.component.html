@@ -65,6 +65,25 @@
                                             </div>
                                         }
         
+                                        @if (titulo.senaList.length > 0) {
+                                            <h4 style="text-align: center; color: var(--p-primary-500); font-weight: bold; padding-top: 3px;">Prêmio Sena: {{titulo.titulosLista[0]}}</h4>
+                                            <div class="col-12 md:col-6 lg:col-4" style="padding-top: 0px;">
+                                                <div class="card">
+                                                    <div class="card-inner" style="width: 100%; padding-top: 0px;">
+                                                        <div class="col-12 md:col-6 lg:col-4" style="padding-top: 0px;">
+                                                            <div style="width: 240px; margin: 10px auto; text-align: center; border: 2px solid var(--p-primary-500); border-radius: 8px; padding: 5px;"
+                                                                >
+                                                                <div class="dezenas-grid-sena">
+                                                                    @for (d of titulo.senaList[i]; track $index) {
+                                                                        <div class="dezena-circle" >{{ d | number:'2.0-0' }}</div>
+                                                                    }
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        }
                                     }
                                 </div>
                                 }
@@ -110,10 +129,7 @@
                     </p-tabpanel>
                     }
                 </p-tabpanels>
-                
             </p-tabs>
-
-            
         }
     </div>
 </p-panel>
