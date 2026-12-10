@@ -46,6 +46,8 @@ export class PayTicketComponent implements OnInit, AfterViewInit, OnDestroy {
 
   premiacaoUrl = environment.urlResultado;
 
+  environment = environment;
+
   @ViewChildren('botaoComprar') botoesComprar?: QueryList<ElementRef<HTMLElement>>;
 
   tabAtiva = '0';
@@ -57,6 +59,9 @@ export class PayTicketComponent implements OnInit, AfterViewInit, OnDestroy {
   visible = true;
   estados: any[] = [];
   municipios: any[] = [];
+  modalProduto = false;
+  produtosModal: any[] = [];
+  produtoSelecionado: any = {};
 
   loading = false;
   precisaCadastrar = false;
@@ -272,9 +277,16 @@ export class PayTicketComponent implements OnInit, AfterViewInit, OnDestroy {
       next: (data) => {
         this.visible = false;
         this.nomeComprador = data.nome;
-        this.podeComprar = true;
 
-        this.carregarTitulos();
+        if(data.qtdAberto > 1) {
+          this.produtosModal = data.sorteios;
+          this.modalProduto = true;
+        }else {
+          this.podeComprar = true;
+          this.produtosModal = data.sorteios;
+          this.produtoSelecionado = data.sorteios[0];
+          this.carregarTitulos(data.sorteios[0].id);
+        }
       },
       error: (error) => {
         this.tituloService.getEstados().subscribe({
@@ -298,15 +310,23 @@ export class PayTicketComponent implements OnInit, AfterViewInit, OnDestroy {
       return;
     }
 
-    this.carregarTitulos();
+    this.carregarTitulos(this.produtoSelecionado.id);
   }
 
   getImagemSorteio(produto: string): string {
     return this.tituloComprar.find((titulo: any) => titulo.descricao === produto)?.linkPropaganda;
   }
 
-  private carregarTitulos() {
-    this.tituloService.getTituloComprar().subscribe({
+  selecionarProduto(produto: any) {
+    this.produtoSelecionado = produto;
+    this.modalProduto = false;
+    
+    this.carregarTitulos(produto.id);
+    this.podeComprar = true;
+  }
+
+  private carregarTitulos(id: number) {
+    this.tituloService.getTituloComprar(id).subscribe({
       next: (data) => {
         this.liberadoComprar = true;
         this.tituloComprar = this.normalizarTitulos(data.titulos);
@@ -451,16 +471,18 @@ export class PayTicketComponent implements OnInit, AfterViewInit, OnDestroy {
 
       this.tituloService.salvarCliente(body).subscribe({
         next: (data) => {
-          this.tituloService.getTituloComprar().subscribe({
-            next: (data) => {
-              this.tituloComprar = data;
-            }
-          });
-          
           this.visible = false;
-          this.nomeComprador = body.nome;
-          this.podeComprar = true;
-          //this.loadingSave = false;
+          this.nomeComprador = data.nome;
+
+          if(data.qtdAberto > 1) {
+            this.produtosModal = data.sorteios;
+            this.modalProduto = true;
+          }else {
+            this.podeComprar = true;
+            this.produtosModal = data.sorteios;
+            this.produtoSelecionado = data.sorteios[0];
+            this.carregarTitulos(data.sorteios[0].id);
+          }
         },
         error: (data) => {
           console.log(data);

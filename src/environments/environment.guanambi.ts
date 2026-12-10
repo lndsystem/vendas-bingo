@@ -9,5 +9,7 @@ export const environment = {
     endereco: 'Avenida Deolinda Martins, nº 290 - Santo Antônio, Guanambi - BA',
     logo: 'images/Guanambi-logo.png',
     favicon: 'images/Guanambi-icon.png',
-    prefix: 'guanambi'
+    prefix: 'guanambi',
+    sorteioNormal: 'images/regional-normal.png',
+    sorteioExtra: 'images/regional-extra.png',
 };

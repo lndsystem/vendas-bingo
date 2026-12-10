@@ -13,6 +13,8 @@ export const environment = {
     logo: 'images/Agromania-logo.png',
     favicon: 'images/Agromania-icon.png',
     prefix: 'development',
+    sorteioNormal: 'images/regional-normal.png',
+    sorteioExtra: 'images/regional-extra.png',
 
     primaryColorHex: '#0000CD',
     

@@ -10,9 +10,11 @@ export const environment = {
     whatsapp: 'https://wa.me/5511111111111',
     email: 'contato@adesenvolvimento.com.br',
     endereco: 'Avenida Tertuliano Cambui, nº 357 C - Centro, Irece - BA',
-    logo: 'images/Agromania-logo.png',
-    favicon: 'images/Agromania-icon.png',
+    logo: 'images/logo-regional.png',
+    favicon: 'images/favicon-regional.png',
     prefix: 'development',
+    sorteioNormal: 'images/regional-normal.png',
+    sorteioExtra: 'images/regional-extra.png',
 
     primaryColorHex: '#0000CD',
     

@@ -1,8 +1,9 @@
 <p-panel>
     <div class="container">
         @if (podeComprar) {
-            <h3 style="text-align: center; margin-bottom: 20px;">Comprador: {{nomeComprador}}</h3>
-            <p style="text-align: center; margin-bottom: 20px;">Data do Sorteio: {{dataSorteio}}.</p>
+            <h3 style="text-align: center; margin-bottom: 5px;">Comprador: {{nomeComprador}}</h3>
+            <p style="text-align: center; margin-bottom: 5px;">Data do Sorteio: <span style="font-weight: bold;">{{dataSorteio}}</span>.</p>
+            <p style="text-align: center; margin-bottom: 5px;">Tipo do Sorteio: <span style="font-weight: bold;">{{produtoSelecionado.isExtra ? 'Extra' : 'Normal'}}</span></p>
 
             <p-tabs [value]="tabAtiva" (valueChange)="onTabChange($event)" class="tabs-responsivo">
                 <p-tablist>
@@ -135,6 +136,7 @@
 </p-panel>
 <div style="height: 15px"></div>
 
+<!-- Valor flutuante-->
 @if (liberadoComprar && podeComprar && !botaoVisivel) {
     <div class="botao-comprar-flutuante">
         <div class="compra-resumo compra-resumo-flutuante">
@@ -168,6 +170,7 @@
     </div>
 }
 
+<!-- Modal para verificar o Cliente cadastrado -->
 <p-dialog [modal]="true" [(visible)]="visible" closeOnEscape="false" closable="false" [style]="{ width: '50rem' }" [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }">
     <ng-template #header>
         <h3>Informe o CPF para Comprar</h3>
@@ -320,4 +323,18 @@
           </div> 
     </div>
     }
+</p-dialog>
+
+
+<p-dialog [modal]="true" [(visible)]="modalProduto" closeOnEscape="false" closable="false" [style]="{ width: '50rem' }" [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }">
+    <div style="display: flex; flex-direction: row; gap: 10px; justify-content: center; align-items: center;">
+        @for (produto of produtosModal; track produto.id) {
+            <div (click)="selecionarProduto(produto)"
+                style="width: 186px; text-align: center; margin-bottom: 20px; border: 1px solid #ccc; border-radius: 8px; padding: 10px; background-color: #f0f0f0; cursor: pointer;"
+            >
+                <img src="{{produto.isExtra ? environment.sorteioExtra : environment.sorteioNormal}}" alt="logo" class="lnd-logo">
+                <p>Data do Sorteio: <span style="font-weight: bold;">{{ produto?.data }}</span></p>
+            </div>
+        }
+    </div>
 </p-dialog>

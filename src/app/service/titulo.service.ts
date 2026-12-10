@@ -48,8 +48,8 @@ export class TituloService {
     return this.http.get<any>(`${this.urlApi}/clientes/${documento}/exist`, this._criarHeaderSede());
   }
 
-  getTituloComprar() {
-    return this.http.get<any>(`${this.urlApi}/titulos/random`, this._criarHeaderSede());
+  getTituloComprar(id: number) {
+    return this.http.get<any>(`${this.urlApi}/titulos/random/${id}`, this._criarHeaderSede());
   }
 
   getVendedor() {

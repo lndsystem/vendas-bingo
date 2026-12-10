@@ -10,9 +10,11 @@ export const environment = {
     whatsapp: 'https://wa.me/5574999376120',
     email: 'regionaldasortebahia@gmail.com',
     endereco: 'Avenida Raimundo Bonfim, nº 1042, Coopirece, Irecê - BA',
-    logo: 'images/logo_regional.jpg',
-    favicon: 'images/logo_regional.jpg',
+    logo: 'images/logo-regional.png',
+    favicon: 'images/favicon-regional.png',
     prefix: 'agromania',
+    sorteioNormal: 'images/regional-normal.png',
+    sorteioExtra: 'images/regional-extra.png',
 
     primaryColorHex: '#0000CD',
 

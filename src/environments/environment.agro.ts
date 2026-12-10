@@ -9,5 +9,7 @@ export const environment = {
     endereco: 'Avenida Tertuliano Cambui, nº 357 C - Centro, Irece - BA',
     logo: 'images/Agromania-logo.png',
     favicon: 'images/Agromania-icon.png',
-    prefix: 'agromania'
+    prefix: 'agromania',
+    sorteioNormal: 'images/regional-normal.png',
+    sorteioExtra: 'images/regional-extra.png',
 };
